@@ -76,7 +76,7 @@ then the complete route to configure in application's registry (back office) UI 
 
 * Licence : [AGPL v3](http://www.gnu.org/licenses/agpl.txt) - Copyright Conseil Régional Nord Pas de Calais - Picardie
 
-* Develop by : Open Digital Education
+* Develop by : Edifice
 
 * Funded by : Région Nord Pas de Calais-Picardie
 
