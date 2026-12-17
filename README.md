@@ -10,6 +10,7 @@
 	* A simple cryptographic keyring system
 	* Pronote' webservices to display a "student's life tracking widget"
 	* [La Vie Scolaire.fr](http://www.axess-education.fr/la-vie-scolaire-fr/) RSA SSO integration
+	* Additio SSO integration (`fr.wseduc.sso.controllers.Additio`, route `/sso/additio`)
 
 # How to
 
@@ -20,7 +21,7 @@ To add a new vendor specific SSO implementation, follow the 3 next steps
 		package fr.wseduc.sso.controllers;
 
 		import fr.wseduc.webutils.http.BaseController;
-		import org.vertx.java.core.json.JsonObject;
+		import io.vertx.core.json.JsonObject;
 
 		public abstract class SSOController extends BaseController {
 
@@ -30,7 +31,7 @@ To add a new vendor specific SSO implementation, follow the 3 next steps
 
 In `setSsoConfig`'s implementation you will recieve your specific configuration's properties.
 Typically you proxy the remote service authentication in a controller endpoint.
-See example of `fr.wseduc.sso.controllers.CharlemagneController` to figure out that mechanics
+See example of `fr.wseduc.sso.controllers.Charlemagne` to figure out that mechanics
 
 ## 2. Declare your new SSO controller in deployment configuration's file
 
@@ -50,7 +51,7 @@ then the complete route to configure in application's registry (back office) UI 
 
 ## 4. Configure external application's SSO : la-vie-scolaire.fr
 
-* Update "sso-controllers" property object in ent-core.json file :
+* Add an entry to the "sso-controllers" array in `deployment/fake-sso/conf.json.template` :
 
 
            "class" : "fr.wseduc.sso.controllers.VieScolaireFRController",
